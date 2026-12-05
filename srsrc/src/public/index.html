@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Search Buddy — Socratic Concept Card Tutor</title>
+  <style>
+    :root { --bg: #f4f6f9; --surface: #fff; --alt: #f8fafc; --border: #dde3ec; --text: #152033; --muted: #5b687d; --accent: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .shell { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .eyebrow { margin: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+    h1 { margin: 0; font-size: 1.75rem; } h2 { margin: 0; font-size: 1.1rem; } h3 { margin: 0 0 8px; font-size: .95rem; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
+    .pill-success { background: #e7f7ee; color: #0f6b3a; border-color: #b7e4c7; }
+    .pill-warn { background: #fff6e0; color: #8a5600; border-color: #f6d58e; }
+    .pill-info { background: #eef4ff; color: #1e40af; border-color: #c7d9ff; }
+    .banner { background: #fff6e0; color: #8a5600; border: 1px solid #f0c975; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: .92rem; }
+    .hidden { display: none !important; }
+    .grid { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, .04); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .badge { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eef4ff; color: #1e40af; }
+    .prompt { margin: 0 0 14px; color: var(--muted); font-size: .93rem; }
+    .array-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
+    .cell { background: var(--alt); border: 1px solid var(--border); border-radius: 8px; text-align: center; padding: 6px 2px; }
+    .cell.target { background: #eef4ff; border-color: #93b4ff; }
+    .cell strong { display: block; font-size: .95rem; } .cell span { display: block; font-size: .7rem; color: var(--muted); }
+    .rubric { margin: 0 0 16px; padding-left: 18px; font-size: .86rem; color: var(--muted); }
+    .rubric strong { color: var(--text); }
+    .budgets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .budget { background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .budget span { display: block; font-size: .74rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; }
+    .transcript { border: 1px solid var(--border); background: var(--alt); border-radius: 10px; padding: 14px; min-height: 190px; max-height: 340px; overflow-y: auto; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+    .msg-learner { border-left: 4px solid var(--accent); }
+    .msg-tutor { border-left: 4px solid #0f766e; }
+    .msg-blocked { border-left: 4px solid #b91c1c; background: #fdecec; }
+    .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: .75rem; }
+    .tag { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: #e9eef6; }
+    .tag-warn { background: #fff6e0; color: #8a5600; }
+    .tag-ok { background: #e7f7ee; color: #0f6b3a; }
+    textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: inherit; font-size: .95rem; resize: vertical; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .notice { color: #9b1c1c; font-size: .85rem; font-weight: 500; }
+    .btn { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: .88rem; font-weight: 600; cursor: pointer; background: var(--alt); color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .solution { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Socratic Concept Card Tutor</p>
+        <h1>Binary Search Buddy</h1>
+      </div>
+      <div class="pills">
+        <span id="provider-pill" class="pill">Provider: Ready</span>
+        <span id="understanding-pill" class="pill">Not Started</span>
+      </div>
+    </header>
+
+    <div id="fallback-banner" class="banner hidden" role="status">
+      <strong>Rule-Based Fallback Active:</strong> <span id="fallback-reason"></span>
+    </div>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Concept Card: Finding 31</h2>
+          <span class="badge">Target: 31</span>
+        </div>
+        <p id="card-prompt" class="prompt"></p>
+        <div id="array-strip" class="array-strip"></div>
+        <h3>Concept Card Rubric</h3>
+        <ul id="rubric-list" class="rubric"></ul>
+        <div class="budgets">
+          <div class="budget"><span>Turns</span><strong id="turns-counter">0 / 3</strong></div>
+          <div class="budget"><span>Hints Left</span><strong id="hints-counter">2 / 2</strong></div>
+          <div class="budget"><span>Clarifications</span><strong id="clarifications-counter">1 / 1</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Your Explanation &amp; Tutor Feedback</h2>
+          <div class="actions">
+            <button id="reveal-btn" type="button" class="btn">Reveal Worked Solution</button>
+            <button id="reset-btn" type="button" class="btn">New Session</button>
+          </div>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+        <form id="attempt-form">
+          <textarea id="attempt-input" rows="4" placeholder="Example: Start with low=0, high=7, compute mid=3 (23 < 31)..."></textarea>
+          <div class="footer">
+            <span id="guard-notice" class="notice" role="alert"></span>
+            <button id="submit-btn" type="submit" class="btn btn-primary">Submit Attempt</button>
+          </div>
+        </form>
+        <section id="solution-panel" class="solution hidden">
+          <div class="card-head">
+            <h3>Computed Worked Solution</h3>
+            <span id="solution-summary" style="font-size:.85rem;color:#0f6b3a;font-weight:600;"></span>
+          </div>
+          <table>
+            <thead><tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Comparison</th><th>Action</th></tr></thead>
+            <tbody id="solution-tbody"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    const store = { stateToken: null, state: null };
+    const $ = (id) => document.getElementById(id);
+
+    function renderCard(card) {
+      $('card-prompt').textContent = card.prompt;
+      $('array-strip').replaceChildren(...card.array.map((v, i) => {
+        const d = document.createElement('div');
+        d.className = `cell${v === card.target ? ' target' : ''}`;
+        d.innerHTML = `<strong>${v}</strong><span>[${i}]</span>`;
+        return d;
+      }));
+      $('rubric-list').replaceChildren(...card.coreConcepts.map((c) => {
+        const li = document.createElement('li');
+        const b = document.createElement('strong');
+        b.textContent = `${c.label}: `;
+        li.append(b, document.createTextNode(c.description));
+        return li;
+      }));
+    }
+
+    function renderHud(state) {
+      $('turns-counter').textContent = `${state.turn} / ${state.maxTurns}`;
+      $('hints-counter').textContent = `${state.maxHints - state.hintsUsed} / ${state.maxHints}`;
+      $('clarifications-counter').textContent = `${state.maxClarifications - state.clarificationsUsed} / ${state.maxClarifications}`;
+      const pill = $('understanding-pill');
+      pill.textContent = state.understandingLabel;
+      pill.className = 'pill ' + (state.understandingLabel === 'Strong Understanding' ? 'pill-success' :
+        state.understandingLabel === 'Partial Understanding' || state.understandingLabel === 'Guided Review' ? 'pill-info' :
+        state.understandingLabel === 'Needs Guidance' || state.understandingLabel === 'Off-Topic' ? 'pill-warn' : '');
+      const done = state.status === 'completed';
+      $('attempt-input').disabled = done;
+      $('submit-btn').disabled = done;
+      $('reveal-btn').disabled = done && state.solutionRevealed;
+    }
+
+    function renderProvider({ provider, fallbackActive, fallbackReason }) {
+      const pill = $('provider-pill');
+      if (!provider) { pill.textContent = 'Provider: Ready'; pill.className = 'pill'; $('fallback-banner').classList.add('hidden'); return; }
+      if (fallbackActive) {
+        pill.textContent = 'Rule-Based Fallback'; pill.className = 'pill pill-warn';
+        $('fallback-banner').classList.remove('hidden');
+        $('fallback-reason').textContent = `Active (${fallbackReason || 'provider_unavailable'}). Deterministic rule-based grading is keeping the session running.`;
+      } else {
+        pill.textContent = provider === 'gemini' ? 'Provider: Gemini' : 'Provider: Algorithm';
+        pill.className = `pill ${provider === 'gemini' ? 'pill-success' : 'pill-info'}`;
+        $('fallback-banner').classList.add('hidden');
+      }
+    }
+
+    function addMsg(role, text, tags = [], blocked = false) {
+      const box = $('transcript');
+      if (box.dataset.empty === '1') { box.innerHTML = ''; delete box.dataset.empty; }
+      const div = document.createElement('div');
+      div.className = `msg ${blocked ? 'msg-blocked' : role === 'learner' ? 'msg-learner' : 'msg-tutor'}`;
+      if (tags.length) {
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        tags.forEach((t) => {
+          const s = document.createElement('span');
+          s.className = `tag ${t.cls || ''}`;
+          s.textContent = t.label;
+          meta.appendChild(s);
+        });
+        div.appendChild(meta);
+      }
+      const p = document.createElement('div');
+      p.textContent = text;
+      div.appendChild(p);
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderSolution(sol) {
+      if (!sol) { $('solution-panel').classList.add('hidden'); return; }
+      $('solution-panel').classList.remove('hidden');
+      $('solution-summary').textContent = sol.summary;
+      $('solution-tbody').replaceChildren(...sol.steps.map((s) => {
+        const tr = document.createElement('tr');
+        [s.step, s.low, s.high, s.mid, s.midValue, s.comparison, s.decision].forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = String(val);
+          tr.appendChild(td);
+        });
+        return tr;
+      }));
+    }
+
+    async function init() {
+      $('guard-notice').textContent = '';
+      $('solution-panel').classList.add('hidden');
+      const box = $('transcript');
+      box.dataset.empty = '1';
+      box.innerHTML = '<div style="color:#5b687d;font-size:.92rem">Describe how Binary Search locates <strong>31</strong> in the sorted array. You have up to 3 turns.</div>';
+      const data = await (await fetch('/api/session', { method: 'POST' })).json();
+      store.stateToken = data.stateToken;
+      store.state = data.state;
+      renderCard(data.card);
+      renderHud(data.state);
+      renderProvider({});
+    }
+
+    $('attempt-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('guard-notice').textContent = '';
+      const text = $('attempt-input').value;
+      $('submit-btn').disabled = true;
+      try {
+        const res = await fetch('/api/attempt', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stateToken: store.stateToken, message: text })
+        });
+        const data = await res.json();
+        if (data.blocked) {
+          $('guard-notice').textContent = data.message || data.error;
+          addMsg('tutor', data.message || data.error, [{ label: `Blocked: ${data.guardCode}` }], true);
+          return;
+        }
+        if (!res.ok) { $('guard-notice').textContent = data.error || 'Error'; return; }
+        addMsg('learner', text.trim(), [{ label: `Turn ${data.state.turn}` }]);
+        const tags = [{ label: `Move: ${data.moveType.replace('_', ' ')}` }, { label: `Label: ${data.understandingLabel}`, cls: 'tag-ok' }];
+        if (data.misconception && data.misconception !== 'none') tags.push({ label: `Misconception: ${data.misconception}`, cls: 'tag-warn' });
+        if (data.leakDetected) tags.push({ label: 'Hint Leak Prevented' });
+        if (data.fallbackActive) tags.push({ label: 'Rule-Based Fallback', cls: 'tag-warn' });
+        addMsg('tutor', data.message, tags);
+        store.stateToken = data.stateToken;
+        store.state = data.state;
+        renderHud(data.state);
+        renderProvider(data);
+        renderSolution(data.workedSolution);
+        $('attempt-input').value = '';
+      } finally {
+        if (store.state?.status !== 'completed') $('submit-btn').disabled = false;
+      }
+    });
+
+    $('reveal-btn').addEventListener('click', async () => {
+      const res = await fetch('/api/reveal', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stateToken: store.stateToken })
+      });
+      const data = await res.json();
+      if (!res.ok) { $('guard-notice').textContent = data.error || 'Error'; return; }
+      store.stateToken = data.stateToken;
+      store.state = data.state;
+      renderHud(data.state);
+      addMsg('tutor', data.message, [{ label: 'Move: solution reveal' }, { label: `Label: ${data.understandingLabel}`, cls: 'tag-ok' }]);
+      renderSolution(data.workedSolution);
+    });
+
+    $('reset-btn').addEventListener('click', () => { $('attempt-input').value = ''; init(); });
+    init();
+  </script>
+</body>
+</html>
