@@ -1,0 +1,15 @@
+
+{
+  "name": "binary-search-buddy",
+  "version": "1.0.0",
+  "description": "Socratic AI tutor for one Binary Search Concept Card with server-enforced rules, signed run-state tokens, deterministic guards, leak screening, and rule-based fallback.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/tutor.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
